@@ -1,0 +1,6 @@
+{
+  "name": "Apex Royale 3D",
+  "description": "3D third-person Battle Royale with grid-aligned POIs, turbo-building, piece editing, custom GLSL water and storm shaders, procedural Web Audio, and box-fighting Bot AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

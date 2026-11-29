@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b1220;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-stroke {
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 2px rgba(0, 0, 0, 0.95);
+}
+
+.hud-title-stroke {
+  text-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.75),
+    0 2px 0 rgba(10, 18, 36, 0.95);
+}
+
+.skew-br {
+  transform: skewX(-8deg);
+}
+
+.unskew-br {
+  transform: skewX(8deg);
+}
+
+.lobby {
+  display: grid;
+  align-content: center;
+  padding: clamp(1.25rem, 6vw, 6rem);
+  background: linear-gradient(90deg, #101613 0%, #101613ec 22%, #1016137a 53%, transparent 82%);
+  color: #f5f4eb;
+  pointer-events: none;
+}
+
+.lobby-panel {
+  width: min(100%, 350px);
+  display: grid;
+  gap: 1.1rem;
+  pointer-events: auto;
+}
+
+.lobby h1 {
+  margin: 0.35rem 0 0.55rem;
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  line-height: 0.79;
+  font-weight: 800;
+  letter-spacing: -0.075em;
+}
+
+.lobby-label {
+  color: #d3ddb4;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+
+.lobby-modes, .lobby-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.lobby button { cursor: pointer; border: 1px solid #e7eddd36; border-radius: 6px; transition: background 150ms, border-color 150ms; }
+.lobby-modes button { display: grid; gap: 0.2rem; padding: 0.7rem; text-align: left; background: #0c130fe6; }
+.lobby-modes button[aria-pressed="true"] { border-color: #c3da9b; background: #293b28; }
+.lobby-modes button:hover { border-color: #e7eddd; }
+.lobby-modes button span { font-size: 0.68rem; color: #d1d5c9; }
+.lobby-actions button { padding: 0.65rem; font-weight: 700; }
+.lobby-play { background: #d4e8ad; color: #182316; }
+.lobby-play:hover { background: #edf6d2; }
+.lobby-settings { background: #111811; }
+.lobby-settings:hover { background: #293b28; }
+.lobby-difficulty { font-size: 0.75rem; display: flex; align-items: center; justify-content: space-between; color: #d1d5c9; }
+.lobby-difficulty select { background: #0f1710; color: #f5f4eb; border: 1px solid #e7eddd36; border-radius: 4px; padding: 0.3rem 0.5rem; }
+
+.lobby-controls {
+  position: absolute;
+  bottom: 1.25rem;
+  left: clamp(1.25rem, 6vw, 6rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  color: #e6e9df;
+  font-size: 0.68rem;
+  text-shadow: 0 1px 4px #000;
+}
+
+.lobby-controls kbd { color: #f5f4eb; background: #0f1710db; border: 1px solid #e7eddd4d; border-radius: 4px; padding: 0.15rem 0.3rem; }
+
+@media (max-height: 475px) {
+  .lobby { padding-block: 1rem 3rem; }
+  .lobby-panel { gap: 0.55rem; }
+  .lobby h1 { font-size: clamp(2rem, 9vh, 3.25rem); }
+  .lobby h1 br { display: none; }
+}
